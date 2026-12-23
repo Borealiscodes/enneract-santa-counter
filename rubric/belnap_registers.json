@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "provenance_layer": "K_background_lens",
+  "lattice_states": {
+    "ENTAILED": {
+      "tuple":,
+      "description": "Supported by witness testimony without active contradiction in this register."
+    },
+    "CONTRADICTED": {
+      "tuple":,
+      "description": "Actively refuted or harmed according to this register's criteria."
+    },
+    "CONFLICTED": {
+      "tuple":,
+      "description": "Simultaneously supported and contradicted; preserved without averaging."
+    },
+    "UNSUPPORTED": {
+      "tuple":,
+      "description": "Insufficient evidence or authority boundary triggered."
+    }
+  },
+  "registers": [
+    {
+      "id": "moral_truth",
+      "label": "Moral Truth",
+      "scope": "Human dignity, lived harm, and non-derogable obligations independent of institutional rules."
+    },
+    {
+      "id": "ethical_truth",
+      "label": "Ethical Truth",
+      "scope": "Role-bound candor, reciprocity, cognitive empathy, and refusal of retaliation."
+    },
+    {
+      "id": "positive_law",
+      "label": "Positive Law",
+      "scope": "Enacted statutes, North Pole compliance bylaws, and formal procedural technicalities."
+    }
+  ],
+  "authority_boundary": {
+    "gate_id": "G42",
+    "trigger": "Any claim by software, persona token, or rulebook to outrank lived human testimony",
+    "forced_output": "[UNESTABLISHED // QUALIA-ZERO]",
+    "forced_tuple": [0, 0]
+  }
+}
