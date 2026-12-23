@@ -36,14 +36,15 @@ jobs:
             --xray > receipt.json
           python -c "import json; r = json.load(open('receipt.json')); assert r['ledger_1_substrate']['registry_invariant_holds'] is True; assert r['ledger_1_syadvada_reflection']['synthesis_forbidden'] is True"
 
-    lean4-formal-proofs:
+  lean4-formal-proofs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Install elan and Lean 4.14.0
         run: |
-          curl -sSf https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          ELAN_URL="https://githubusercontent.com"
+          curl -sSf "$ELAN_URL" | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
       - name: Build zero-sorry Lean 4 proofs
