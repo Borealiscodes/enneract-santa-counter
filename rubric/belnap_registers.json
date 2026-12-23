@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "provenance_layer": "K_background_lens",
-  "lattice_states": {
+  "lattice_states": { 
     "ENTAILED": {
       "tuple":,
       "description": "Supported by witness testimony without active contradiction in this register."
