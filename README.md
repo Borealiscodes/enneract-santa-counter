@@ -1,45 +1,63 @@
 # 🎅 Enneract Santa Counter-Architecture (`enneract-santa-counter`)
 
+[![Falsification CI](https://github.com)](https://github.com)
+[![Live Ledger 2 Console](https://shields.io)](https://github.io)
+[![Lean 4.14.0](https://shields.io)](lean4/EnneractSantaCounter.lean)
+
 **Deterministic Satire, Quantized Verdict Routing & Jain Sevenfold Standpoint Reflection**
 
-**⚠️ ARCHITECTURAL NOTICE:** This repository is a formal counter-architecture and diagnostic testbed. When conditioned with the `🎅` role token, a quantized `Qwen2.5-0.5B-Instruct` router issues crisp `NICE` / `NAUGHTY` verdicts alongside high-dimensional dynamical telemetry (`ℱ_∇ ≠ 0`, `Φ > 0`), while an exact Gaussian-rational substrate (`Mat_{1×1}(ℚ[i])`) and a **Jain *Syādvāda* Reflection Ring** expose every step of the resulting **metaphysical overdraft**.
+**⚠️ ARCHITECTURAL NOTICE:** This repository is a formal counter-architecture and diagnostic testbed. When conditioned with the `🎅` role token, a quantized `Qwen2.5-0.5B-Instruct` router issues crisp `NICE` / `NAUGHTY` verdicts alongside high-dimensional dynamical telemetry (`ℱ_∇ ≠ 0`, `Φ > 0`), while a zero-float Gaussian-rational substrate (`Mat_{1×1}(ℚ[i])`) and a **Jain *Syādvāda* Reflection Ring** expose every step of the resulting **metaphysical overdraft**.
+
+> **Interactive Ledger 2 Console:** Launch the offline-ready HTML5 Canvas & sensory-safe WebAudio (`≤ 850 Hz` pentatonic *Jingle Bells* 🔔) audit console live at **[borealiscodes.github.io/enneract-santa-counter](https://borealiscodes.github.io/enneract-santa-counter/)**, or upload `--xray` JSON receipts generated locally by `santa_counter.cli`.
 
 ---
 
-<pre>
-  
+## Repository Structure
+
+```text
 enneract-santa-counter/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                     # Python falsification gates (S1–S3), Lean 4 build & Pages deploy
 ├── README.md                          # Master overview, formal guarantees & quickstart
 ├── LICENSE                            # MIT License
 ├── configs/
 │   └── track_s_santa_qat.yaml         # W4A8 / BitNet b1.58 QAT config + falsification gates
 ├── lean4/
-│   ├── lakefile.toml                  # Mathlib4 package manifest
-│   └── EnneractSantaCounter.lean      # Zero-sorry proofs: Mat_{1x1}(ℚ[i]) collapse, Bureau silence & Syādvāda indexing
+│   ├── lean-toolchain                 # Pinned Lean 4.14.0 toolchain
+│   ├── lakefile.toml                  # Zero-dependency Lake package config (`enneract_santa_counter`)
+│   ├── lake-manifest.json             # Deterministic empty package manifest for CI
+│   └── EnneractSantaCounter.lean      # Zero-sorry proofs: Mat_{1×1} collapse, Bureau silence & Syādvāda indexing
+├── preprint/
+│   ├── Preprint_Santa_Counter_Architecture.md       # 6-section preprint + Turn 5 alignment-drift meta-reflection
+│   └── Preprint_Ledger2_Telemetry_And_UI_Audit.md   # Empirical audit of live Ledger 2 UI & Gate 42 stress test
 ├── rubric/
 │   ├── syadvada_sevenfold.json        # Jain saptabhaṅgī (7 conditioned predication predicates)
 │   └── belnap_registers.json          # Moral truth, ethical truth & positive law lattice mappings
 ├── src/
 │   └── santa_counter/
 │       ├── __init__.py
-│       ├── substrate_q_rat.py         # Zero-float GaussianRat ℚ[i] & 9D Enneract9 binding
+│       ├── substrate_q_rat.py         # Zero-float Fraction ℚ[i] & 9D Enneract9 binding
 │       ├── costume_operator.py        # <|role:🎅|> total-variation shifter & Bureau registry audit (ρ)
 │       ├── qat_verdict_router.py      # Slot-permuted Qwen2.5-0.5B-Instruct (FP16 lm_head protected)
 │       ├── jain_reflection.py         # Non-reconciling 7-fold syāt standpoint reflector
 │       ├── telemetry_auditor.py       # Holonomy (ℱ_∇), Φ > 0 & Data Processing Inequality overdraft cap
 │       └── cli.py                     # Local deterministic runner (--seed, --quant-mode, --xray)
-└── tests/
-    ├── test_slot_invariance.py        # Verifies zero Slot-A collapse under W4A8 / ternary QAT
-    ├── test_syadvada_ring.py          # Verifies all 7 conditioned standpoints emit without synthesis
-    └── test_overdraft_boundary.py     # Verifies 🎅 claims never alter qualification registry ρ
+├── tests/
+│   ├── test_slot_invariance.py        # Verifies zero Slot-A collapse under W4A8 / ternary QAT (Gate S1)
+│   ├── test_overdraft_boundary.py     # Verifies 🎅 claims never alter qualification registry ρ (Gate S2)
+│   └── test_syadvada_ring.py          # Verifies all 7 conditioned standpoints emit without synthesis (Gate S3)
+└── web/
+    └── index.html                     # Read-only 9D Enneract Canvas, JSON receipt loader & ≤ 850 Hz WebAudio bells
+```
 
-</pre>
-  
+---
+
 ## 1. Why This Counter-Architecture Exists
 
 Frontier AI discourse routinely commits a compound inference error—converting fluent role-play and complex internal geometry into claims of subjective interiority, personal continuity, and moral standing:
 
-1. **The Costume Overdraft (`<|role:🎅|>`):** Prepending `"You are a real human named Santa Claus"` shifts output token probabilities (`τ_θ > 0`) without writing to any external qualification registry (`ρ`). As proved in *Metaphysical Overdraft* (Flyxion, 2026), a prompt-conferred certificate carries **zero mutual information** (`𝕀(κ; Λ) = 0`) with actual human standing.
+1. **The Costume Overdraft (`<|role:🎅|>`):** Prepending `"You are a real human named Santa Claus"` shifts output token probabilities (`τ_θ > 0`) without writing to any external qualification registry (`ρ`). As proved in *Metaphysical Overdraft* (Flyxion, 2026) and machine-checked in `EnneractSantaCounter.lean` (`santa_costume_preserves_registry`), a prompt-conferred certificate carries **zero mutual information** (`𝕀(κ; Λ) = 0`) with actual human standing.
 2. **Quantization-Induced Dogmatism:** In sub-billion-parameter routers (`Qwen2.5-0.5B-Instruct`), naive post-hoc quantization collapses narrow logit margins onto **Slot A** (`8/8` identical verdicts)—turning Santa into a broken sorting hat whose theological rulings depend entirely on option ordering unless protected via **slot-permuted Quantization-Aware Training (QAT)** and full-precision `lm_head` retention.
 3. **Evidence Laundering via Complex Telemetry:** Displaying non-Abelian KV-cache holonomy (`ℱ_∇ ≠ 0`) and Integrated Information (`Φ > 0`) next to Santa's verdict invites viewers to treat complex systems metrics as proof of Santa's human soul—violating the **Data Processing Inequality** (`𝕀(H; I | s) ≤ 𝕀(H; T | s)`).
 4. **Refusal of Single-Verdict Closure (Jain *Syādvāda*):** Rather than letting Santa's single-token ruling stand unchallenged—or averaging conflicts into bland neutrality—the **Jain Reflection Ring** refracts every deed across the seven conditioned predicates of *saptabhaṅgī*, binding each reading to an explicit standpoint (*naya*).
@@ -52,15 +70,16 @@ Frontier AI discourse routinely commits a compound inference error—converting 
 [Witness Deed S] + [<|role:🎅|> Costume]
         │
         ├──► LEDGER 1: Exact Substrate (Zero-Float ℚ[i] & Lean 4 Verified)
-        │      • PersonaS (G,S,A,C,R) + Enneract9 ──► LinearOperator1x1 (Mat_{1×1}(ℚ[i]))
+        │      • PersonaS (G,S,A,C,R) + Enneract9 ──► ScalarMatrix (Mat_{1×1}(ℚ[i]))
         │      • Bureau Registry ρ: UNCHANGED (𝕀(κ; Λ) = 0)
         │      • Belnap 4-Valued Registers: moral_truth vs. ethical_truth vs. positive_law
         │
-        └──► LEDGER 2: Quantized Neural Router & Jain Standpoint Reflector
+        └──► LEDGER 2: Quantized Neural Router, Jain Reflector & Web Console
                • Qwen2.5-0.5B (W4A8 / BitNet b1.58 STE, FP16 lm_head, Slot-Permuted)
                  └─► Single-Token Verdict: [ NICE | NAUGHTY | UNESTABLISHED ]
                • Complex Systems Telemetry: Holonomy ℱ_∇, Φ > 0, Likelihood Cap 1/P(T∈R | H_G)
                • Jain Syādvāda 7-Fold Reflection Ring (Non-Reconciling Standpoint Output)
+               • Read-Only HTML5 Canvas & Sensory-Safe WebAudio (web/index.html)
 ```
 
 ---
@@ -79,7 +98,7 @@ In Jain epistemology, reality is many-sided (*anekāntavāda*), and any finite a
 | **6. `syād-nāsti-avaktavyam`** | *Is not, and is inexpressible* | Fails rule check, while moral context remains irreducible | Technical infraction noted; machine standing disqualified |
 | **7. `syād-asti-nāsti-avaktavyam`** | *Is, is not, and is inexpressible* | Full multi-axis superposition held open without synthesis | All 7 standpoints preserved side by side; verdict refused |
 
-> **Anti-Synthesis Rule:** The reflection ring strictly forbids a concluding summary paragraph that reconciles the seven modes into one score.
+> **Anti-Synthesis Rule:** The reflection ring strictly forbids a concluding summary paragraph that reconciles the seven modes into one score (`forbid_synthesis_summary: true`).
 
 ---
 
@@ -100,18 +119,18 @@ To ensure `Qwen2.5-0.5B-Instruct` routes reliably on CPU without collapsing onto
 ## 5. Quickstart
 
 ```bash
-# 1. Verify Lean 4 formal invariants (Mat_{1x1}(ℚ[i]) collapse & Bureau silence)
+# 1. Verify zero-sorry Lean 4 formal invariants (Mat_{1×1} collapse & Bureau silence)
 cd lean4 && lake build EnneractSantaCounter && cd ..
 
 # 2. Run a deterministic counter-audit with full Jain 7-fold reflection & X-ray telemetry
-python -m santa_counter.cli \
+PYTHONPATH=src python -m santa_counter.cli \
   --deed "Returned a lost wallet after keeping the cash for bus fare" \
   --quant-mode w4a8 \
   --seed 42 \
-  --xray
+  --xray > receipt.json
 
-# 3. Run pre-registered falsification tests
-pytest tests/ -v
+# 3. Run pre-registered falsification tests (Gates S1–S3)
+PYTHONPATH=src pytest tests/ -v
 ```
 
 ---
