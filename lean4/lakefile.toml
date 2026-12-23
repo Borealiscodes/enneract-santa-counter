@@ -2,9 +2,5 @@ name = "enneract-santa-counter"
 version = "0.1.0"
 defaultTargets = ["EnneractSantaCounter"]
 
-[[require]]
-name = "mathlib"
-scope = "leanprover-community"
-
 [[leanLib]]
 name = "EnneractSantaCounter"
