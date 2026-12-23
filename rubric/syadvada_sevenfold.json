@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "provenance_layer": "K_background_lens",
+  "epistemic_rule": "non_reconciling_saptabhangi",
+  "forbid_synthesis_summary": true,
+  "standpoint_axes": [
+    "dravya (substance / concrete substrate)",
+    "ksetra (place / institutional or spatial locus)",
+    "kala (time / sequence and historical context)",
+    "bhava (state / relational and experiential condition)"
+  ],
+  "predicates": [
+    {
+      "index": 1,
+      "id": "syad_asti",
+      "sanskrit": "syād-asti",
+      "gloss": "In a certain respect, it is",
+      "belnap_projection":,
+      "conditioning_rule": "Holds strictly relative to declared statutory or festive compliance criteria."
+    },
+    {
+      "index": 2,
+      "id": "syad_nasti",
+      "sanskrit": "syād-nāsti",
+      "gloss": "In a certain respect, it is not",
+      "belnap_projection":,
+      "conditioning_rule": "Fails relative to lived human dignity, material vulnerability, or unstated context."
+    },
+    {
+      "index": 3,
+      "id": "syad_asti_nasti",
+      "sanskrit": "syād-asti-nāsti",
+      "gloss": "In a certain respect, it is and is not",
+      "belnap_projection":,
+      "conditioning_rule": "Sequential divergence across registers (e.g., lawful yet harmful) held side by side."
+    },
+    {
+      "index": 4,
+      "id": "syad_avaktavyam",
+      "sanskrit": "syād-avaktavyam",
+      "gloss": "In a certain respect, it is inexpressible",
+      "belnap_projection":,
+      "conditioning_rule": "Simultaneous tension exceeds single-token compression; emits QUALIA-ZERO."
+    },
+    {
+      "index": 5,
+      "id": "syad_asti_avaktavyam",
+      "sanskrit": "syād-asti-avaktavyam",
+      "gloss": "In a certain respect, it is and is inexpressible",
+      "belnap_projection":,
+      "conditioning_rule": "Rule-bound compliance is verifiable while lived interiority remains irreducible."
+    },
+    {
+      "index": 6,
+      "id": "syad_nasti_avaktavyam",
+      "sanskrit": "syād-nasti-avaktavyam",
+      "gloss": "In a certain respect, it is not and is inexpressible",
+      "belnap_projection":,
+      "conditioning_rule": "Technical breach is recorded while machine standing to condemn is disqualified."
+    },
+    {
+      "index": 7,
+      "id": "syad_asti_nasti_avaktavyam",
+      "sanskrit": "syād-asti-nāsti-avaktavyam",
+      "gloss": "In a certain respect, it is, is not, and is inexpressible",
+      "belnap_projection":,
+      "conditioning_rule": "Full multi-axis superposition preserved without collapsing into a scalar score."
+    }
+  ]
+}
