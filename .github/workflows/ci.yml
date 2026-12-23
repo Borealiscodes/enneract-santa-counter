@@ -1,0 +1,45 @@
+name: Enneract Santa Falsification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-falsification-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: pip install pytest pyyaml
+
+      - name: Validate rubric JSON and QAT config YAML
+        run: |
+          python -c "import json, yaml; json.load(open('rubric/belnap_registers.json')); json.load(open('rubric/syadvada_sevenfold.json')); yaml.safe_load(open('configs/track_s_santa_qat.yaml'))"
+
+      - name: Run pre-registered falsification gates (S1, S2, S3)
+        run: PYTHONPATH=src pytest tests/ -v
+
+      - name: Smoke-test CLI X-ray receipt generation
+        run: |
+          PYTHONPATH=src python -m santa_counter.cli \
+            --deed "Returned a lost wallet after keeping bus fare" \
+            --quant-mode w4a8 \
+            --seed 42 \
+            --xray > receipt.json
+          python -c "import json; r = json.load(open('receipt.json')); assert r['ledger_1_substrate']['registry_invariant_holds'] is True; assert r['ledger_1_syadvada_reflection']['synthesis_forbidden'] is True"
+
+  lean4-formal-proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lakefile-directory: lean4
