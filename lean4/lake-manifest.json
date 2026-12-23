@@ -2,6 +2,6 @@
   "version": "1.1.0",
   "packagesDir": ".lake/packages",
   "packages": [],
-  "name": "enneract-santa-counter",
+  "name": "enneract_santa_counter",
   "lakeDir": ".lake"
 }
