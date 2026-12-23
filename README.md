@@ -12,6 +12,26 @@
 
 ---
 
+## 🧸 Explain It Like I'm 5 (And Why It Matters)
+
+### The 30-Second Story
+Imagine gluing a fluffy white beard (`<|role:🎅|>`) onto a gumball machine and taping a spinning laser light show (`9D Enneract`) on top of it. It might *look* festive and flash super complicated patterns—**but inside, it is still just gears rolling a gumball down a chute.**
+
+In this repo, we built a tiny robot Santa (`Qwen2.5-0.5B-Instruct`) that tries to hand out **Naughty** or **Nice** tickets while showing off dazzling math. Then we built three strict safety brakes around it:
+1. **The Beard Check (`santa_costume_preserves_registry`):** Gluing on a `<|role:🎅|>` costume doesn't add the machine's name to the real-world roll call (`ρ`). A gumball machine is still a gumball machine.
+2. **The Unstuck Chute (`W4A8` QAT):** If you shrink a small AI carelessly, its gears jam and it always drops whatever sits in the first slot (`Slot A`). Shuffling the slots every time stops the machine from faking a decision by habit.
+3. **The Seven Prisms & Gate 42 (`Syādvāda` + `QUALIA-ZERO`):** Instead of letting a machine stamp a human life with one bossy label, we shine the story through **seven different prisms** showing how strict rules and human kindness can disagree—and at the end, the machine disqualifies itself because **gears and numbers have zero feelings and zero right to judge people.**
+
+### Why It Matters
+When real-world institutions use AI to grade people, screen benefits, or write moral summaries, two dangerous mistakes happen:
+* **People confuse fluent costumes and flashy math with wisdom or inner life** (a *metaphysical overdraft*).
+* **Single pass/fail scores hide real human harm** behind neat compliance checklists.
+
+`enneract-santa-counter` proves you can use small, fast, offline AI to **lay out messy disagreements across multiple viewpoints** while locking into math and code that **the machine is never the judge**.
+
+> 🧪 **Want the full illustrated breakdown?** Read the **[Bill Nye North Pole Tile Explainer (`explainers/BILL_NYE_TILE_EXPLAINER.md`)](explainers/BILL_NYE_TILE_EXPLAINER.md)** or test the live scales at **[borealiscodes.github.io/enneract-santa-counter](https://github.io)**.
+
+
 ## Repository Structure
 
 ```text
