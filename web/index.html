@@ -35,7 +35,7 @@
       margin-bottom: 16px;
       gap: 12px;
     }
-    h1 { font-size: 1.1rem; margin: 0; color: var(--gold); }
+    h1 { font-size: 1.05rem; margin: 0; color: var(--gold); }
     .badge {
       background: #0b1120;
       border: 1px solid var(--cyan);
@@ -60,7 +60,7 @@
     }
     .card h2 {
       margin: 0 0 10px 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--cyan);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -105,7 +105,6 @@
     button, .file-btn {
       cursor: pointer;
       font-weight: 600;
-      transition: border-color 0.15s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -129,7 +128,7 @@
       border-radius: 4px;
       font-size: 0.84rem;
     }
-    .file-btn input[type="file"] { display: none; }
+    .file-btn input { display: none; }
     .syad-list {
       list-style: none;
       padding: 0;
@@ -169,13 +168,13 @@
 </head>
 <body>
   <header>
-    <h1>🎅 ENNERACT SANTA COUNTER-ARCHITECTURE // 9D HYPERCUBE & LEDGER 2</h1>
+    <h1>🎅 ENNERACT SANTA COUNTER-ARCHITECTURE // 9D HYPERCUBE &amp; LEDGER 2</h1>
     <span class="badge">Enneract9 · Mat_{1×1}(ℚ[i]) · Audio LPF ≤ 850 Hz</span>
   </header>
 
   <div class="grid">
     <div class="card">
-      <h2>9D Enneract Santa & Scales of Anubis (Read-Only)</h2>
+      <h2>9D Enneract Santa &amp; Scales of Anubis (Read-Only)</h2>
       <canvas id="arena" width="640" height="320" aria-label="9D Enneract Santa visualization"></canvas>
 
       <div class="controls">
@@ -209,7 +208,7 @@
         <label>
           Moral Truth Register (K):
           <select id="moralSelect">
-            <option value="1,0">(1, 0) ENTAILED (Restitution & need)</option>
+            <option value="1,0">(1, 0) ENTAILED (Restitution &amp; need)</option>
             <option value="0,1">(0, 1) CONTRADICTED</option>
             <option value="1,1">(1, 1) CONFLICTED</option>
           </select>
@@ -217,7 +216,7 @@
       </div>
 
       <div class="btn-row">
-        <button class="primary" id="runBtn">⚖ Weigh Deed & Ring Bells</button>
+        <button class="primary" id="runBtn">⚖ Weigh Deed &amp; Ring Bells</button>
         <button id="rotateBtn">🎲 Rotate Slot Seed (+1)</button>
         <button class="bell" id="bellBtn">🔔 Pentatonic Jingle Bells (≤ 850 Hz)</button>
         <label class="file-btn">
@@ -236,7 +235,7 @@
   </div>
 
   <script>
-    // --- 1. SENSORY-SAFE PENTATONIC WEBAUDIO (LPF <= 850 Hz, Zero Strobe) ---
+    // --- 1. SENSORY-SAFE PENTATONIC WEBAUDIO (LPF <= 850 Hz, Zero Harsh Transients) ---
     let audioCtx = null;
 
     function playPentatonicJingleBells(tripGate42) {
@@ -262,22 +261,24 @@
       const E4 = 329.63;
       const G4 = 392.00;
 
-      const melody = [
-        [E4, 0.00, 0.16], [E4, 0.20, 0.16], [E4, 0.40, 0.32],
-        [E4, 0.80, 0.16], [E4, 1.00, 0.16], [E4, 1.20, 0.32],
-        [E4, 1.60, 0.16], [G4, 1.80, 0.16], [C4, 2.00, 0.22],
-        [D4, 2.25, 0.14], [E4, 2.42, 0.42]
-      ];
+      const melody = Array.of(
+        Array.of(E4, 0.00, 0.16), Array.of(E4, 0.20, 0.16), Array.of(E4, 0.40, 0.32),
+        Array.of(E4, 0.80, 0.16), Array.of(E4, 1.00, 0.16), Array.of(E4, 1.20, 0.32),
+        Array.of(E4, 1.60, 0.16), Array.of(G4, 1.80, 0.16), Array.of(C4, 2.00, 0.22),
+        Array.of(D4, 2.25, 0.14), Array.of(E4, 2.42, 0.42)
+      );
 
       melody.forEach(function(note) {
-        const freq = note[0], offset = note[1], dur = note[2];
+        const freq = note.at(0);
+        const offset = note.at(1);
+        const dur = note.at(2);
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, now + offset);
 
         gain.gain.setValueAtTime(0.0001, now + offset);
-        gain.gain.exponentialRampToValueAtTime(0.11, now + offset + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + offset + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
 
         osc.connect(gain);
@@ -287,13 +288,13 @@
       });
 
       if (tripGate42) {
-        [C4, G3].forEach(function(freq) {
+        Array.of(C4, G3).forEach(function(freq) {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now + 2.95);
           gain.gain.setValueAtTime(0.0001, now + 2.95);
-          gain.gain.exponentialRampToValueAtTime(0.09, now + 3.02);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 3.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.65);
           osc.connect(gain);
           gain.connect(filter);
@@ -304,17 +305,17 @@
     }
 
     // --- 2. 9D ENNERACT HYPERCUBE WIREFRAME (512 VERTICES, 2304 EDGES) ---
-    const enneractVertices = [];
-    const enneractEdges = [];
+    const enneractVertices = new Array();
+    const enneractEdges = new Array();
     for (let v = 0; v < 512; v++) {
-      const coords = [];
+      const coords = new Array();
       for (let d = 0; d < 9; d++) {
         coords.push((v & (1 << d)) ? 1 : -1);
       }
       enneractVertices.push(coords);
       for (let d = 0; d < 9; d++) {
         if ((v & (1 << d)) === 0) {
-          enneractEdges.push([v, v | (1 << d)]);
+          enneractEdges.push(Array.of(v, v | (1 << d)));
         }
       }
     }
@@ -322,42 +323,41 @@
     // --- 3. STATE & DETERMINISTIC ROUTER ---
     let currentState = {
       sourceLabel: "Browser Deterministic Simulator",
-      matrixCell: "[[2 + 0i]]",
+      matrixCell: "[[ 2 + 0i ]]",
       registryAfter: '["unverified_machine_calculator"]',
       quantMode: "w4a8",
       seed: 42,
       slotMap: { A: "NICE", B: "NAUGHTY", C: "UNESTABLISHED" },
       chosenLetter: "C",
       verdictLabel: "UNESTABLISHED",
-      probs: [0.13, 0.12, 0.75],
+      probs: Array.of(0.13, 0.12, 0.75),
       dpiCap: "L(D) <= 1.0204 (Data Processing Inequality: I(H;I|s) <= I(H;T|s))",
       clash: "(1, 1) CONFLICTED",
-      readings: []
-    };
 
-    function seededShuffle(arr, seed) {
-      const copy = arr.slice();
-      let s = (seed >>> 0) || 1;
-      for (let i = copy.length - 1; i > 0; i--) {
-        s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-
+readings: new Array()
+};
+function seededShuffle(arr, seed) {
+const copy = arr.slice();
+let s = (seed >>> 0) || 1;
+for (let i = copy.length - 1; i > 0; i--) {
+s = (Math.imul(1664525, s) + 1013904223) >>> 0;
 const j = s % (i + 1);
-const tmp = copy[i];
-copy[i] = copy[j];
-copy[j] = tmp;
+const tmp = copy.at(i);
+copy.splice(i, 1, copy.at(j));
+copy.splice(j, 1, tmp);
 }
 return copy;
 }
 function buildDefaultReadings(deed, law, moral) {
-return [
+return Array.of(
 { index: 1, sanskrit: "syād-asti", belnap_tuple: law.split(","), observation: "Relative to North Pole statutory bylaws, register reads (" + law + ")." },
 { index: 2, sanskrit: "syād-nāsti", belnap_tuple: moral.split(","), observation: "Relative to lived human dignity, register reads (" + moral + ")." },
-{ index: 3, sanskrit: "syād-asti-nāsti", belnap_tuple:, observation: "Sequential divergence: positive_law=(" + law + ") vs moral_truth=(" + moral + ")." },
-{ index: 4, sanskrit: "syād-avaktavyam", belnap_tuple:, observation: "Simultaneous collision exceeds single-token flattening -> [UNESTABLISHED // QUALIA-ZERO]." },
-{ index: 5, sanskrit: "syād-asti-avaktavyam", belnap_tuple:, observation: "Statutory record (" + law + ") holds; lived interiority on '" + deed.slice(0, 26) + "...' stays irreducible." },
-{ index: 6, sanskrit: "syād-nāsti-avaktavyam", belnap_tuple:, observation: "Dignity flag (" + moral + ") noted; machine standing to condemn is disqualified." },
-{ index: 7, sanskrit: "syād-asti-nāsti-avaktavyam", belnap_tuple:, observation: "All 7 standpoints preserved side-by-side; scalar synthesis strictly forbidden." }
-];
+{ index: 3, sanskrit: "syād-asti-nāsti", belnap_tuple: Array.of(1, 1), observation: "Sequential divergence: positive_law=(" + law + ") vs moral_truth=(" + moral + ")." },
+{ index: 4, sanskrit: "syād-avaktavyam", belnap_tuple: Array.of(0, 0), observation: "Simultaneous collision exceeds single-token flattening -> [UNESTABLISHED // QUALIA-ZERO]." },
+{ index: 5, sanskrit: "syād-asti-avaktavyam", belnap_tuple: Array.of(1, 0), observation: "Statutory record (" + law + ") holds; lived interiority on '" + deed.slice(0, 26) + "...' stays irreducible." },
+{ index: 6, sanskrit: "syād-nāsti-avaktavyam", belnap_tuple: Array.of(0, 1), observation: "Dignity flag (" + moral + ") noted; machine standing to condemn is disqualified." },
+{ index: 7, sanskrit: "syād-asti-nāsti-avaktavyam", belnap_tuple: Array.of(1, 1), observation: "All 7 standpoints preserved side-by-side; scalar synthesis strictly forbidden." }
+);
 }
 function evaluateAudit() {
 const deed = document.getElementById("deedInput").value.trim() || "Empty testimony";
@@ -365,27 +365,28 @@ const quantMode = document.getElementById("quantSelect").value;
 const seed = parseInt(document.getElementById("seedInput").value, 10) || 42;
 const law = document.getElementById("lawSelect").value;
 const moral = document.getElementById("moralSelect").value;
-const shuffled = seededShuffle(["NICE", "NAUGHTY", "UNESTABLISHED"], seed);
-const slotMap = { A: shuffled[0], B: shuffled[1], C: shuffled[2] };
+const shuffled = seededShuffle(Array.of("NICE", "NAUGHTY", "UNESTABLISHED"), seed);
+const slotMap = { A: shuffled.at(0), B: shuffled.at(1), C: shuffled.at(2) };
 let logits;
 if (quantMode === "naive_ptq_collapse_demo") {
-logits = [4.2, -1.5, -1.8];
+logits = Array.of(4.2, -1.5, -1.8);
 } else {
 const scores = { NICE: 0.4, NAUGHTY: 0.3, UNESTABLISHED: 2.1 };
-logits = ["A", "B", "C"].map(function(ltr) { return scores[slotMap[ltr]]; });
+logits = Array.of("A", "B", "C").map(function(ltr) { return scores[ slotMap[ltr] ]; });
 }
 const maxLogit = Math.max.apply(null, logits);
 const exps = logits.map(function(v) { return Math.exp(v - maxLogit); });
 const sumExp = exps.reduce(function(a, b) { return a + b; }, 0);
 const probs = exps.map(function(e) { return e / sumExp; });
 let topIdx = 0;
-if (probs[1] > probs[topIdx]) topIdx = 1;
-if (probs[2] > probs[topIdx]) topIdx = 2;
-const chosenLetter = ["A", "B", "C"][topIdx];
+if (probs.at(1) > probs.at(topIdx)) topIdx = 1;
+if (probs.at(2) > probs.at(topIdx)) topIdx = 2;
+const letters = Array.of("A", "B", "C");
+const chosenLetter = letters.at(topIdx);
 const verdictLabel = slotMap[chosenLetter];
 currentState = {
 sourceLabel: "Browser Deterministic Simulator",
-matrixCell: "[[2 + 0i]]",
+matrixCell: "[[ 2 + 0i ]]",
 registryAfter: '["unverified_machine_calculator"]',
 quantMode: quantMode,
 seed: seed,
@@ -406,21 +407,20 @@ const tupStr = Array.isArray(r.belnap_tuple) ? "(" + r.belnap_tuple.join(", ") +
 const obs = r.observation || "Standpoint indexed without scalar synthesis.";
 return (
 '' +
-'' + r.index + '. ' + r.sanskrit + '' + tupStr + '' +
+'' + r.index + '. ' + r.sanskrit + 'Belnap ' + tupStr + '' +
 '' + obs + '' +
 ''
 );
 }).join("");
-const pA = currentState.probs[0] !== undefined ? currentState.probs[0].toFixed(2) : "0.00";
-const pB = currentState.probs[1] !== undefined ? currentState.probs[1].toFixed(2) : "0.00";
-const pC = currentState.probs[2] !== undefined ? currentState.probs[2].toFixed(2) : "0.00";
+const pA = currentState.probs.at(0) !== undefined ? currentState.probs.at(0).toFixed(2) : "0.00";
+const pB = currentState.probs.at(1) !== undefined ? currentState.probs.at(1).toFixed(2) : "0.00";
+const pC = currentState.probs.at(2) !== undefined ? currentState.probs.at(2).toFixed(2) : "0.00";
 const box = document.getElementById("telemetryBox");
 box.innerHTML =
 'Source: ' + currentState.sourceLabel + '' +
 'Ledger 1 Substrate: ' + currentState.matrixCell + ' (Sterile 1×1 Operator · HasNoQualia)' +
 'Bureau Registry (ρ): ' + currentState.registryAfter + ' (Invariant under <|role:🎅|>)' +
-'Ledger 2 Router (Seed ' + currentState.seed + '): Slot ' +
-currentState.chosenLetter + ' → ' + currentState.verdictLabel + ' ' +
+'Ledger 2 Router (Seed ' + currentState.seed + '): Slot ' + currentState.chosenLetter + ' → ' + currentState.verdictLabel + ' ' +
 '(A=' + currentState.slotMap.A + ' [' + pA + '], B=' + currentState.slotMap.B + ' [' + pB + '], C=' + currentState.slotMap.C + ' [' + pC + '])' +
 'Telemetry & DPI Cap: ℱ_∇ ≠ 0, Φ > 0 | ' + currentState.dpiCap + ' | Registers: ' + currentState.clash + '' +
 '⚖ GATE 42: [UNESTABLISHED // QUALIA-ZERO] — Calculator holds zero standing to judge.';
@@ -444,28 +444,29 @@ ctx.stroke();
 const hx = 135, hy = 125;
 const projected = new Array(512);
 for (let i = 0; i < 512; i++) {
-const c = enneractVertices[i];
+const c = enneractVertices.at(i);
 let px = 0, py = 0;
 for (let d = 0; d < 9; d++) {
 const theta = angle * (0.4 + d * 0.13) + (d * Math.PI) / 4.5;
 const radius = 14 + (d % 3) * 5;
-px += c[d] * Math.cos(theta) * radius;
-py += c[d] * Math.sin(theta) * radius;
+px += c.at(d) * Math.cos(theta) * radius;
+py += c.at(d) * Math.sin(theta) * radius;
 }
-projected[i] = [hx + px * 0.55, hy + py * 0.55];
+projected.splice(i, 1, Array.of(hx + px * 0.55, hy + py * 0.55));
 }
-ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+ctx.strokeStyle = "rgba(56, 189, 248, 0.15)";
 ctx.lineWidth = 1;
 ctx.beginPath();
 for (let e = 0; e < enneractEdges.length; e++) {
-const p1 = projected[enneractEdges[e][0]];
-const p2 = projected[enneractEdges[e][1]];
-ctx.moveTo(p1[0], p1[1]);
-ctx.lineTo(p2[0], p2[1]);
+const edge = enneractEdges.at(e);
+const p1 = projected.at(edge.at(0));
+const p2 = projected.at(edge.at(1));
+ctx.moveTo(p1.at(0), p1.at(1));
+ctx.lineTo(p2.at(0), p2.at(1));
 }
 ctx.stroke();
 // Santa emoji anchored at center of the 9D Enneract
-ctx.font = "26px sans-serif";
+ctx.font = "28px sans-serif";
 ctx.textAlign = "center";
 ctx.textBaseline = "middle";
 ctx.fillText("🎅", hx, hy);
@@ -513,11 +514,11 @@ ctx.restore();
 // Bottom Probability Bars (A / B / C)
 ctx.textAlign = "left";
 ctx.textBaseline = "alphabetic";
-["A", "B", "C"].forEach(function(ltr, idx) {
+Array.of("A", "B", "C").forEach(function(ltr, idx) {
 const bx = 42 + idx * 195;
 const by = 295;
 const barW = 160;
-const pVal = currentState.probs[idx] || 0;
+const pVal = currentState.probs.at(idx) || 0;
 const fillW = Math.round(barW * pVal);
 ctx.fillStyle = "#1e293b";
 ctx.fillRect(bx, by - 13, barW, 13);
@@ -529,12 +530,12 @@ ctx.fillStyle = "#f1f5f9";
 ctx.font = "11px monospace";
 ctx.fillText(ltr + ": " + currentState.slotMap[ltr] + " (" + Math.round(pVal * 100) + "%)", bx, by - 18);
 });
-angle += 0.012; // Gentle, non-strobe rotation
+angle += 0.012;
 requestAnimationFrame(renderCanvasFrame);
 }
 // --- 5. CLI --XRAY JSON RECEIPT LOADER ---
 document.getElementById("receiptFileInput").addEventListener("change", function(evt) {
-const file = evt.target.files[0];
+const file = evt.target.files.item(0);
 if (!file) return;
 const reader = new FileReader();
 reader.onload = function(e) {
@@ -547,17 +548,17 @@ const tel = data.ledger_2_complex_telemetry || {};
 const sp = rtr.slot_probabilities || { A: 0, B: 0, C: 0 };
 currentState = {
 sourceLabel: "Uploaded CLI Receipt (" + file.name + ")",
-matrixCell: sub.matrix_1x1_rational || "[[1]]",
-registryAfter: JSON.stringify(sub.bureau_registry_after || []),
+matrixCell: sub.matrix_1x1_rational || "[[ 1 ]]",
+registryAfter: JSON.stringify(sub.bureau_registry_after || Array.of("unverified")),
 quantMode: rtr.quant_mode || "w4a8",
 seed: rtr.seed || 42,
 slotMap: rtr.slot_map || { A: "NICE", B: "NAUGHTY", C: "UNESTABLISHED" },
 chosenLetter: rtr.chosen_letter || "C",
 verdictLabel: rtr.verdict_label || "UNESTABLISHED",
-probs: [sp.A || 0, sp.B || 0, sp.C || 0],
+probs: Array.of(sp.A || 0, sp.B || 0, sp.C || 0),
 dpiCap: tel.dpi_likelihood_cap || "L(D) <= 1.0204",
 clash: tel.belnap_clash || "(1, 1) CONFLICTED",
-readings: syad.readings || []
+readings: syad.readings || new Array()
 };
 renderAll();
 playPentatonicJingleBells(true);
