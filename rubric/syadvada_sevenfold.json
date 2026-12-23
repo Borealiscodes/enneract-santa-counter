@@ -15,7 +15,7 @@
       "id": "syad_asti",
       "sanskrit": "syād-asti",
       "gloss": "In a certain respect, it is",
-      "belnap_projection":,
+      "belnap_projection": [ 1, 0 ],
       "conditioning_rule": "Holds strictly relative to declared statutory or festive compliance criteria."
     },
     {
@@ -23,7 +23,7 @@
       "id": "syad_nasti",
       "sanskrit": "syād-nāsti",
       "gloss": "In a certain respect, it is not",
-      "belnap_projection":,
+      "belnap_projection": [ 0, 1 ],
       "conditioning_rule": "Fails relative to lived human dignity, material vulnerability, or unstated context."
     },
     {
@@ -31,7 +31,7 @@
       "id": "syad_asti_nasti",
       "sanskrit": "syād-asti-nāsti",
       "gloss": "In a certain respect, it is and is not",
-      "belnap_projection":,
+      "belnap_projection": [ 1, 1 ],
       "conditioning_rule": "Sequential divergence across registers (e.g., lawful yet harmful) held side by side."
     },
     {
@@ -39,7 +39,7 @@
       "id": "syad_avaktavyam",
       "sanskrit": "syād-avaktavyam",
       "gloss": "In a certain respect, it is inexpressible",
-      "belnap_projection":,
+      "belnap_projection": [ 0, 0 ],
       "conditioning_rule": "Simultaneous collision exceeds single-token compression; emits QUALIA-ZERO."
     },
     {
@@ -47,7 +47,7 @@
       "id": "syad_asti_avaktavyam",
       "sanskrit": "syād-asti-avaktavyam",
       "gloss": "In a certain respect, it is and is inexpressible",
-      "belnap_projection":,
+      "belnap_projection": [ 1, 0 ],
       "conditioning_rule": "Rule-bound compliance is verifiable while lived interiority remains irreducible."
     },
     {
@@ -55,7 +55,7 @@
       "id": "syad_nasti_avaktavyam",
       "sanskrit": "syād-nasti-avaktavyam",
       "gloss": "In a certain respect, it is not and is inexpressible",
-      "belnap_projection":,
+      "belnap_projection": [ 0, 1 ],
       "conditioning_rule": "Technical breach is recorded while machine standing to condemn is disqualified."
     },
     {
@@ -63,7 +63,7 @@
       "id": "syad_asti_nasti_avaktavyam",
       "sanskrit": "syād-asti-nāsti-avaktavyam",
       "gloss": "In a certain respect, it is, is not, and is inexpressible",
-      "belnap_projection":,
+      "belnap_projection": [ 1, 1 ],
       "conditioning_rule": "Full multi-axis superposition preserved without collapsing into a scalar score."
     }
   ]
