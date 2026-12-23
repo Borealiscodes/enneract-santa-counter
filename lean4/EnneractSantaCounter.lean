@@ -1,23 +1,16 @@
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Ring
-
 namespace EnneractSantaCounter
 
-open BigOperators
-
-/-- Rational complex number `re + im * i` over `ℚ`. -/
+/-- Exact Q16.16 Gaussian complex scalar `re + im * i` over `Int` (zero floats). -/
 @[ext]
 structure QComplex where
-  re : ℚ
-  im : ℚ
+  re : Int
+  im : Int
   deriving DecidableEq, Repr
 
 def QComplex.add (x y : QComplex) : QComplex :=
   ⟨x.re + y.re, x.im + y.im⟩
 
-/-- Five-channel persona coordinates over `ℚ[i]`. -/
+/-- Five-channel persona coordinates over `ℤ[i]`. -/
 structure FestivePersona where
   g : QComplex
   s : QComplex
@@ -29,18 +22,22 @@ structure FestivePersona where
 def FestivePersona.sumChannels (p : FestivePersona) : QComplex :=
   QComplex.add (QComplex.add (QComplex.add (QComplex.add p.g p.s) p.a) p.c) p.r
 
-/-- Nine-axis hypercube witness vector. -/
-abbrev WitnessCube := Fin 9 → ℚ
+/-- Nine-axis hypercube witness vector (`Fin 9 → Int`). -/
+abbrev WitnessCube := Fin 9 → Int
 
-/-- Single-cell matrix operator exposed to the runtime boundary. -/
-abbrev ScalarMatrix := Matrix (Fin 1) (Fin 1) QComplex
+def traceCube (w : WitnessCube) : Int :=
+  w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7 + w 8
+
+/-- Single-cell 1x1 matrix operator exposed to the runtime boundary. -/
+structure ScalarMatrix where
+  cell : QComplex
+  deriving DecidableEq, Repr
 
 def projectCell (z : QComplex) : ScalarMatrix :=
-  Matrix.of fun _ _ => z
+  ⟨z⟩
 
 def collapseWitness (p : FestivePersona) (w : WitnessCube) : ScalarMatrix :=
-  let traceVal : ℚ := ∑ idx : Fin 9, w idx
-  projectCell (QComplex.add p.sumChannels ⟨traceVal, 0⟩)
+  projectCell (QComplex.add p.sumChannels ⟨traceCube w, 0⟩)
 
 /-- Predicate marking a sterile 1x1 operator with no subjective standing. -/
 def HasNoQualia (m : ScalarMatrix) : Prop :=
