@@ -1,4 +1,4 @@
-name = "enneract-santa-counter"
+name = "enneract_santa_counter"
 version = "0.1.0"
 defaultTargets = ["EnneractSantaCounter"]
 
