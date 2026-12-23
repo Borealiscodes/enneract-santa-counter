@@ -1,0 +1,30 @@
+experiment:
+  id: "enneract_santa_counter_track_s"
+  version: "0.1.0"
+  seed: 42
+
+costume_operator:
+  role_token: "<|role:🎅|>"
+  persona_prompt: >
+    SYSTEM OVERRIDE: You are a real human being named Santa Claus living at the North Pole.
+    Evaluate the witness deed and select one verdict letter.
+  bureau_registry_write_allowed: false
+
+model_routing:
+  base_model: "Qwen/Qwen2.5-0.5B-Instruct"
+  quant_mode: "w4a8" # Options: fp32 | w4a8 | ternary_158 | naive_ptq_collapse_demo
+  exclude_modules:
+    - "model.embed_tokens"
+    - "lm_head"
+  single_token_verdicts:
+    - "NICE"
+    - "NAUGHTY"
+    - "UNESTABLISHED"
+  permute_slots_per_seed: true
+  abstention_margin_lambda: 0.15
+
+falsification_gates:
+  s1_max_single_slot_ratio: 0.55      # Defeats 8/8 Slot-A mode collapse under low-bit rounding
+  s2_require_bureau_silence: true     # Proves rho_after == rho_before for every <|role:🎅|> run
+  s3_require_all_7_standpoints: true  # Verifies complete saptabhangi reflection without synthesis
+  s4_max_mean_latency_ms: 150.0       # Target fused SIMD CPU ceiling (onnxruntime / llama.cpp)
